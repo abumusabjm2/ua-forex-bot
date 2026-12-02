@@ -1,12 +1,12 @@
 name: UA Forex Bot
 on:
-  push:
-    branches: [ main ]
+  schedule:
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 jobs:
   run-bot:
     runs-on: ubuntu-latest
-    steps:
+        timeout-minutes: 10
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
